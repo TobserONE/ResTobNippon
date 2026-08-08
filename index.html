@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1b2a4a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="manifest" href="manifest.json">
+<title>Nihon-Pass</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header id="kopf">
+  <div class="kopf-zeile">
+    <h1>Nihon-Pass <span class="kanji">日本</span></h1>
+    <button id="btn-sync" class="sync-knopf" title="Synchronisieren">
+      <span id="sync-punkt" class="punkt"></span>
+    </button>
+  </div>
+  <div id="countdown" class="countdown"></div>
+</header>
+
+<main>
+
+  <!-- ============ PLAN ============ -->
+  <section id="tab-plan" class="tab">
+    <div class="tag-leiste" id="tag-leiste"></div>
+    <div id="plan-liste"></div>
+    <button class="fab" data-neu="plan">+</button>
+  </section>
+
+  <!-- ============ KASSE ============ -->
+  <section id="tab-kasse" class="tab versteckt">
+    <div class="karten" id="kasse-summe"></div>
+    <div class="abschnitt">
+      <h2>Nach Kategorie</h2>
+      <div id="kasse-kategorien"></div>
+    </div>
+    <div class="abschnitt">
+      <h2>Alle Ausgaben</h2>
+      <div id="kasse-liste"></div>
+    </div>
+    <button class="fab" data-neu="ausgabe">+</button>
+  </section>
+
+  <!-- ============ CHALLENGE ============ -->
+  <section id="tab-challenge" class="tab versteckt">
+    <div id="rang-box" class="rang-box"></div>
+    <div id="challenge-liste"></div>
+  </section>
+
+  <!-- ============ KARTE ============ -->
+  <section id="tab-karte" class="tab versteckt">
+    <div id="karte-stand" class="rang-box"></div>
+    <div class="karte-huelle"><div id="karte-raster" class="karte-raster"></div></div>
+    <p class="hinweis">Tippe eine Präfektur an, sobald ihr sie betreten habt.</p>
+    <div class="abschnitt">
+      <h2>Einstellungen</h2>
+      <div id="einstellungen"></div>
+    </div>
+  </section>
+
+</main>
+
+<nav id="tableiste">
+  <button class="tab-knopf aktiv" data-tab="plan"><span>🗓️</span>Plan</button>
+  <button class="tab-knopf" data-tab="kasse"><span>💴</span>Kasse</button>
+  <button class="tab-knopf" data-tab="challenge"><span>🎯</span>Challenge</button>
+  <button class="tab-knopf" data-tab="karte"><span>🗾</span>Karte</button>
+</nav>
+
+<!-- Dialog für Neu/Bearbeiten -->
+<div id="dialog-huelle" class="dialog-huelle versteckt">
+  <div class="dialog">
+    <div class="dialog-kopf">
+      <h2 id="dialog-titel"></h2>
+      <button id="dialog-zu" class="ikon-knopf">✕</button>
+    </div>
+    <form id="dialog-form"></form>
+    <div class="dialog-fuss">
+      <button id="dialog-loeschen" class="knopf gefahr versteckt">Löschen</button>
+      <button id="dialog-speichern" class="knopf primaer">Speichern</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast versteckt"></div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

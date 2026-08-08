@@ -1,0 +1,7 @@
+# Alles Persoenliche bleibt lokal und geht nicht ins Repo.
+# Der Reiseverlauf enthaelt Termine und Hotels - in einem oeffentlichen
+# Repo waere damit einsehbar, wann die Wohnung leer steht.
+import/
+
+# Exporte aus der App
+nihon-pass-*.json

@@ -1,0 +1,276 @@
+/* Nihon-Pass – Indigo (ai-iro) mit Zinnober-Akzent */
+
+:root {
+  --bg:        #10182b;
+  --bg-karte:  #1b2a4a;
+  --bg-hoch:   #24365c;
+  --linie:     #33456e;
+  --text:      #eef2fa;
+  --text-leise:#9aabc9;
+  --akzent:    #e2553f;
+  --akzent-hell:#ff7a63;
+  --gold:      #e8b84b;
+  --gruen:     #4bb87a;
+  --radius:    14px;
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  padding-bottom: calc(72px + env(safe-area-inset-bottom));
+}
+
+h1, h2 { margin: 0; font-weight: 600; }
+
+/* --- Kopf ------------------------------------------------------------ */
+
+#kopf {
+  position: sticky; top: 0; z-index: 20;
+  background: linear-gradient(180deg, #1b2a4a, #16223c);
+  padding: calc(12px + env(safe-area-inset-top)) 16px 12px;
+  border-bottom: 1px solid var(--linie);
+}
+.kopf-zeile { display: flex; align-items: center; justify-content: space-between; }
+#kopf h1 { font-size: 20px; letter-spacing: .4px; }
+.kanji { color: var(--akzent); font-size: 15px; margin-left: 4px; opacity: .85; }
+.countdown { color: var(--text-leise); font-size: 13px; margin-top: 3px; }
+
+.sync-knopf {
+  background: var(--bg-hoch); border: 1px solid var(--linie); color: var(--text);
+  width: 36px; height: 36px; border-radius: 50%; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+}
+.punkt { width: 10px; height: 10px; border-radius: 50%; background: var(--text-leise); }
+.punkt.aus     { background: #6b7a99; }
+.punkt.laeuft  { background: var(--gold); animation: pulsieren 1s infinite; }
+.punkt.ok      { background: var(--gruen); }
+.punkt.fehler  { background: var(--akzent); }
+.punkt.offen   { background: var(--gold); }
+@keyframes pulsieren { 50% { opacity: .3; } }
+
+/* --- Layout ---------------------------------------------------------- */
+
+main { padding: 14px 16px 24px; max-width: 720px; margin: 0 auto; }
+.tab.versteckt, .versteckt { display: none !important; }
+.abschnitt { margin-top: 24px; }
+.abschnitt h2 { font-size: 14px; color: var(--text-leise); text-transform: uppercase;
+  letter-spacing: .8px; margin-bottom: 10px; }
+.hinweis { color: var(--text-leise); font-size: 13px; text-align: center; margin: 12px 0 0; }
+
+/* --- Tableiste ------------------------------------------------------- */
+
+#tableiste {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 30;
+  display: flex; background: #16223c; border-top: 1px solid var(--linie);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+.tab-knopf {
+  flex: 1; background: none; border: none; color: var(--text-leise);
+  padding: 9px 0 10px; font-size: 11px; cursor: pointer;
+  display: flex; flex-direction: column; align-items: center; gap: 3px;
+}
+.tab-knopf span { font-size: 20px; line-height: 1; }
+.tab-knopf.aktiv { color: var(--akzent-hell); }
+
+/* --- Tagesleiste (Plan) ---------------------------------------------- */
+
+.tag-leiste {
+  display: flex; gap: 8px; overflow-x: auto; padding-bottom: 10px;
+  margin: -2px -16px 12px; padding-left: 16px; padding-right: 16px;
+  scrollbar-width: none;
+}
+.tag-leiste::-webkit-scrollbar { display: none; }
+.tag-chip {
+  flex: 0 0 auto; background: var(--bg-karte); border: 1px solid var(--linie);
+  border-radius: 12px; padding: 7px 11px; text-align: center; cursor: pointer;
+  min-width: 52px;
+}
+.tag-chip .wt { font-size: 10px; color: var(--text-leise); text-transform: uppercase; }
+.tag-chip .tg { font-size: 17px; font-weight: 600; }
+.tag-chip.aktiv { background: var(--akzent); border-color: var(--akzent); }
+.tag-chip.aktiv .wt { color: rgba(255,255,255,.8); }
+.tag-chip.heute { border-color: var(--gold); }
+
+/* --- Karten / Einträge ----------------------------------------------- */
+
+.eintrag {
+  background: var(--bg-karte); border: 1px solid var(--linie);
+  border-radius: var(--radius); padding: 12px 14px; margin-bottom: 10px;
+  display: flex; gap: 12px; cursor: pointer;
+}
+.eintrag:active { background: var(--bg-hoch); }
+.eintrag .ikon { font-size: 20px; line-height: 1.2; }
+.eintrag .inhalt { flex: 1; min-width: 0; }
+.eintrag .zeile1 { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; }
+.eintrag .titel { font-weight: 600; font-size: 15px; }
+.eintrag .zeit { color: var(--akzent-hell); font-size: 13px; font-variant-numeric: tabular-nums; }
+.eintrag .betrag { font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.eintrag .detail { color: var(--text-leise); font-size: 13px; margin-top: 3px;
+  white-space: pre-wrap; word-break: break-word; }
+.eintrag .code { display: inline-block; margin-top: 6px; font-family: ui-monospace, monospace;
+  background: var(--bg-hoch); padding: 2px 7px; border-radius: 6px; font-size: 12px; }
+.leer { color: var(--text-leise); text-align: center; padding: 32px 12px; font-size: 14px; }
+
+/* Läuft als schmales Band über dem Tag: wo schlafen wir heute? */
+.unterkunft {
+  display: flex; gap: 8px; align-items: center; cursor: pointer;
+  background: var(--bg-hoch); border: 1px solid var(--linie);
+  border-radius: 10px; padding: 8px 12px; margin-bottom: 12px;
+  font-size: 13px; color: var(--text-leise);
+}
+.unterkunft span { color: var(--text); }
+
+/* --- Kennzahlen ------------------------------------------------------ */
+
+.karten { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+.kachel {
+  background: var(--bg-karte); border: 1px solid var(--linie);
+  border-radius: var(--radius); padding: 13px 14px;
+}
+.kachel .wert { font-size: 22px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.kachel .marke { color: var(--text-leise); font-size: 12px; margin-top: 2px; }
+.kachel.breit { grid-column: 1 / -1; }
+.kachel .wert.gruen { color: var(--gruen); }
+.kachel .wert.akzent { color: var(--akzent-hell); }
+
+/* --- Balken ---------------------------------------------------------- */
+
+.balken-zeile { margin-bottom: 11px; }
+.balken-kopf { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 5px; }
+.balken-kopf .rechts { color: var(--text-leise); font-variant-numeric: tabular-nums; }
+.balken { height: 7px; background: var(--bg-hoch); border-radius: 4px; overflow: hidden; }
+.balken > div { height: 100%; background: var(--akzent); border-radius: 4px; }
+
+/* --- Challenge ------------------------------------------------------- */
+
+.rang-box {
+  background: linear-gradient(135deg, #24365c, #1b2a4a);
+  border: 1px solid var(--linie); border-radius: var(--radius);
+  padding: 16px; text-align: center; margin-bottom: 18px;
+}
+.rang-box .rang-ikon { font-size: 34px; }
+.rang-box .rang-name { font-size: 19px; font-weight: 600; margin-top: 2px; }
+.rang-box .rang-sub { color: var(--text-leise); font-size: 13px; }
+.rang-box .rang-punkte { font-size: 13px; color: var(--text-leise); margin-top: 10px; }
+.rang-box .balken { margin-top: 7px; }
+.rang-box .balken > div { background: var(--gold); }
+
+.kat-kopf {
+  display: flex; justify-content: space-between; align-items: center;
+  margin: 20px 0 8px; font-size: 14px; font-weight: 600;
+}
+.kat-kopf .zaehler { color: var(--text-leise); font-weight: 400; font-size: 13px; }
+
+.aufgabe {
+  display: flex; align-items: flex-start; gap: 11px;
+  background: var(--bg-karte); border: 1px solid var(--linie);
+  border-radius: 11px; padding: 11px 13px; margin-bottom: 7px; cursor: pointer;
+}
+.aufgabe .haken {
+  flex: 0 0 auto; width: 22px; height: 22px; border-radius: 6px;
+  border: 2px solid var(--linie); display: flex; align-items: center;
+  justify-content: center; font-size: 14px; margin-top: 1px;
+}
+.aufgabe .text { flex: 1; font-size: 14px; line-height: 1.35; }
+.aufgabe .pts { color: var(--text-leise); font-size: 13px; font-variant-numeric: tabular-nums; }
+.aufgabe.erledigt { border-color: var(--gruen); }
+.aufgabe.erledigt .haken { background: var(--gruen); border-color: var(--gruen); }
+.aufgabe.erledigt .text { color: var(--text-leise); text-decoration: line-through; }
+.aufgabe.erledigt .pts { color: var(--gruen); }
+
+/* --- Karte ----------------------------------------------------------- */
+
+.karte-huelle { overflow-x: auto; padding: 4px 0 8px; }
+.karte-raster {
+  display: grid; grid-template-columns: repeat(14, 1fr);
+  gap: 3px; min-width: 340px;
+}
+.praef {
+  aspect-ratio: 1; border-radius: 5px; background: var(--bg-hoch);
+  border: 1px solid var(--linie); cursor: pointer; position: relative;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 8px; color: var(--text-leise); overflow: hidden; padding: 1px;
+  line-height: 1; text-align: center;
+}
+.praef.besucht { background: var(--akzent); border-color: var(--akzent-hell); color: #fff; }
+
+/* --- Dialog ---------------------------------------------------------- */
+
+.dialog-huelle {
+  position: fixed; inset: 0; z-index: 50; background: rgba(8,12,22,.72);
+  display: flex; align-items: flex-end; justify-content: center;
+}
+.dialog {
+  background: var(--bg-karte); width: 100%; max-width: 520px;
+  border-radius: 18px 18px 0 0; border: 1px solid var(--linie);
+  max-height: 92vh; display: flex; flex-direction: column;
+}
+@media (min-width: 560px) {
+  .dialog-huelle { align-items: center; }
+  .dialog { border-radius: 18px; }
+}
+.dialog-kopf {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 15px 16px 10px; border-bottom: 1px solid var(--linie);
+}
+.dialog-kopf h2 { font-size: 16px; }
+.ikon-knopf { background: none; border: none; color: var(--text-leise);
+  font-size: 19px; cursor: pointer; padding: 4px 6px; }
+#dialog-form { padding: 14px 16px; overflow-y: auto; }
+.dialog-fuss {
+  display: flex; gap: 10px; padding: 12px 16px calc(14px + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--linie);
+}
+.dialog-fuss .knopf { flex: 1; }
+
+.feld { margin-bottom: 13px; }
+.feld label { display: block; font-size: 12px; color: var(--text-leise); margin-bottom: 5px; }
+.feld input, .feld select, .feld textarea {
+  width: 100%; background: var(--bg); border: 1px solid var(--linie);
+  color: var(--text); border-radius: 10px; padding: 11px 12px;
+  font-size: 16px; font-family: inherit;
+}
+.feld textarea { resize: vertical; min-height: 64px; }
+.feld-paar { display: flex; gap: 10px; }
+.feld-paar .feld { flex: 1; }
+
+.wahl { display: flex; flex-wrap: wrap; gap: 7px; }
+.wahl button {
+  background: var(--bg); border: 1px solid var(--linie); color: var(--text-leise);
+  border-radius: 9px; padding: 8px 11px; font-size: 13px; cursor: pointer;
+  font-family: inherit;
+}
+.wahl button.aktiv { background: var(--akzent); border-color: var(--akzent); color: #fff; }
+
+/* --- Knöpfe ---------------------------------------------------------- */
+
+.knopf {
+  background: var(--bg-hoch); border: 1px solid var(--linie); color: var(--text);
+  border-radius: 11px; padding: 12px 16px; font-size: 15px; cursor: pointer;
+  font-family: inherit;
+}
+.knopf.primaer { background: var(--akzent); border-color: var(--akzent); color: #fff; font-weight: 600; }
+.knopf.gefahr { color: var(--akzent-hell); }
+.knopf.voll { width: 100%; margin-bottom: 9px; }
+
+.fab {
+  position: fixed; right: 18px; bottom: calc(80px + env(safe-area-inset-bottom));
+  width: 54px; height: 54px; border-radius: 50%; z-index: 25;
+  background: var(--akzent); color: #fff; border: none;
+  font-size: 30px; line-height: 1; cursor: pointer;
+  box-shadow: 0 5px 18px rgba(0,0,0,.42);
+}
+
+/* --- Toast ----------------------------------------------------------- */
+
+.toast {
+  position: fixed; left: 50%; transform: translateX(-50%);
+  bottom: calc(92px + env(safe-area-inset-bottom)); z-index: 60;
+  background: var(--bg-hoch); border: 1px solid var(--linie);
+  padding: 11px 17px; border-radius: 11px; font-size: 14px;
+  box-shadow: 0 5px 18px rgba(0,0,0,.42); max-width: 88vw;
+}
