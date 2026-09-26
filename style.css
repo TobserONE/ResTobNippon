@@ -586,3 +586,11 @@ main { padding: 14px 16px 90px; max-width: 720px; margin: 0 auto; }
   .tab-knopf { font-size: 10px; }
   .tab-knopf span { font-size: 19px; }
 }
+
+/* Passwortfeld mit Auge zum Anzeigen */
+.pw-feld { position: relative; }
+.pw-feld input { padding-right: 48px; }
+.pw-auge {
+  position: absolute; right: 4px; top: 50%; transform: translateY(-50%);
+  background: none; border: none; font-size: 19px; padding: 6px 8px; cursor: pointer;
+}

@@ -1429,15 +1429,25 @@ function dialogSupabase() {
       'bleiben ausschließlich auf dem Gerät.</div>' +
     '<div class="feld"><label>Project URL</label><input id="f-url" value="' + hesc(Cfg.sb_url || '') + '" placeholder="https://xxx.supabase.co"></div>' +
     '<div class="feld"><label>anon public key</label><input id="f-key" value="' + hesc(Cfg.sb_key || '') + '"></div>' +
-    '<div class="feld"><label>E-Mail</label><input type="email" id="f-mail" value="' + hesc(Cfg.email || '') + '"></div>' +
-    '<div class="feld"><label>Passwort</label><input type="password" id="f-pw" placeholder="wird nicht gespeichert"></div>',
+    '<div class="feld"><label>E-Mail</label><input type="email" id="f-mail" autocomplete="username" value="' + hesc(Cfg.email || '') + '"></div>' +
+    '<div class="feld"><label>Passwort</label><div class="pw-feld">' +
+      '<input type="password" id="f-pw" autocomplete="current-password" placeholder="wird nicht gespeichert">' +
+      '<button type="button" id="pw-auge" class="pw-auge" aria-label="Passwort anzeigen">👁️</button>' +
+    '</div></div>',
     function () {
       Cfg.sb_url = feldWert('f-url').replace(/\/+$/, '');
       Cfg.sb_key = feldWert('f-key');
       Cfg.email = feldWert('f-mail');
       cfgSichern();
-      anmelden(feldWert('f-pw'));
+      anmelden(el('f-pw').value);
     });
+  el('pw-auge').onclick = function () {
+    var pw = el('f-pw');
+    var zeigen = pw.type === 'password';
+    pw.type = zeigen ? 'text' : 'password';
+    this.textContent = zeigen ? '🙈' : '👁️';
+    this.setAttribute('aria-label', zeigen ? 'Passwort verbergen' : 'Passwort anzeigen');
+  };
 }
 
 /* ==================== Sync ========================================== */
