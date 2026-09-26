@@ -5,7 +5,7 @@
    eindeutige id, sonst verliert der Sync die Häkchen. */
 
 /* Nur ein Platzhalter. Der echte Reisezeitraum wird in der App unter
-   Karte -> Einstellungen gesetzt, liegt als Eintrag "meta:reise" im
+   Infos -> Einstellungen gesetzt, liegt als Eintrag "meta:reise" im
    Speicher und synchronisiert sich damit auf beide Geräte. So steht in
    dieser Datei - und in einem öffentlichen Repo - kein einziges Datum,
    das etwas über die Reise verrät. */
@@ -204,4 +204,144 @@ var PLAN_TYPEN = [
   { key: 'transfer', icon: '🚌', label: 'Transfer' },
   { key: 'aktivitaet', icon: '📍', label: 'Programm' },
   { key: 'notiz',    icon: '📝', label: 'Notiz' }
+];
+
+/* --- Orte für den Tageskopf ------------------------------------------ */
+
+/* Erkennt aus Hoteltitel und -adresse, wo ihr an einem Tag seid. Bewusst
+   eine breite Liste gängiger Reiseziele – so verrät die Datei nicht, welche
+   Route ihr tatsächlich fahrt. Reihenfolge zählt: der erste Treffer gewinnt. */
+var ORTE = [
+  { muster: /hakone/i,          name: 'Hakone',        kanji: '箱根', lat: 35.247, lon: 139.027 },
+  { muster: /kawaguchi/i,       name: 'Kawaguchiko',   kanji: '河口湖', lat: 35.497, lon: 138.755 },
+  { muster: /kamakura/i,        name: 'Kamakura',      kanji: '鎌倉', lat: 35.319, lon: 139.550 },
+  { muster: /nikk?o/i,          name: 'Nikkō',         kanji: '日光', lat: 36.720, lon: 139.698 },
+  { muster: /yokohama/i,        name: 'Yokohama',      kanji: '横浜', lat: 35.444, lon: 139.638 },
+  { muster: /narita/i,          name: 'Narita',        kanji: '成田', lat: 35.776, lon: 140.318 },
+  { muster: /t[oō]k[iy][oō]/i,  name: 'Tokio',         kanji: '東京', lat: 35.681, lon: 139.767 },
+  { muster: /ky[oō]to/i,        name: 'Kyoto',         kanji: '京都', lat: 35.011, lon: 135.768 },
+  { muster: /nara\b/i,          name: 'Nara',          kanji: '奈良', lat: 34.685, lon: 135.805 },
+  { muster: /[oō]saka/i,        name: 'Osaka',         kanji: '大阪', lat: 34.694, lon: 135.502 },
+  { muster: /kobe/i,            name: 'Kōbe',          kanji: '神戸', lat: 34.690, lon: 135.196 },
+  { muster: /himeji/i,          name: 'Himeji',        kanji: '姫路', lat: 34.815, lon: 134.685 },
+  { muster: /miyajima/i,        name: 'Miyajima',      kanji: '宮島', lat: 34.296, lon: 132.320 },
+  { muster: /hiroshima/i,       name: 'Hiroshima',     kanji: '広島', lat: 34.385, lon: 132.455 },
+  { muster: /nagoya/i,          name: 'Nagoya',        kanji: '名古屋', lat: 35.181, lon: 136.906 },
+  { muster: /kanazawa/i,        name: 'Kanazawa',      kanji: '金沢', lat: 36.561, lon: 136.656 },
+  { muster: /takayama/i,        name: 'Takayama',      kanji: '高山', lat: 36.146, lon: 137.252 },
+  { muster: /fukuoka/i,         name: 'Fukuoka',       kanji: '福岡', lat: 33.590, lon: 130.402 },
+  { muster: /sapporo/i,         name: 'Sapporo',       kanji: '札幌', lat: 43.062, lon: 141.354 },
+  { muster: /okinawa|naha/i,    name: 'Okinawa',       kanji: '沖縄', lat: 26.212, lon: 127.681 }
+];
+
+/* --- Infos ----------------------------------------------------------- */
+
+/* Gruppen für eigene Info-Karten (typ "info"). Die Karten selbst liegen im
+   Speicher und synchronisieren – hier stehen nur die Schubladen. */
+var INFO_GRUPPEN = [
+  { key: 'notfall', icon: '🆘', label: 'Kontakte & Notfall' },
+  { key: 'vorher',  icon: '✅', label: 'Vor der Abreise' },
+  { key: 'reise',   icon: '🧳', label: 'Reise & Leistungen' },
+  { key: 'geld',    icon: '💴', label: 'Geld & Gebühren' },
+  { key: 'tipps',   icon: '💡', label: 'Eigene Tipps' }
+];
+
+/* Allgemein gültig für jede Japanreise – nichts Persönliches. */
+var JAPAN_NOTRUF = [
+  { nr: '110', label: 'Polizei' },
+  { nr: '119', label: 'Rettung & Feuerwehr' }
+];
+
+var JAPAN_KONTAKTE = [
+  { titel: 'Japan Visitor Hotline (JNTO)', tel: '+81 50 3816 2787',
+    text: 'Rund um die Uhr, auf Englisch – bei Unfall, Krankheit oder Naturkatastrophen.' },
+  { titel: 'Deutsche Botschaft Tokio', tel: '+81 3 5791 7700',
+    text: 'Bei Passverlust oder ernsten Notlagen.' },
+  { titel: 'Generalkonsulat Osaka-Kobe', tel: '+81 6 6440 5070',
+    text: 'Für Westjapan zuständig.' },
+  { titel: 'Sperr-Notruf für Karten', tel: '+49 116 116',
+    text: 'Kredit- und Bankkarten sperren lassen.' }
+];
+
+var JAPAN_TIPPS = [
+  { titel: 'Onsen', text: 'Vorher gründlich im Sitzen waschen, nackt ins Becken, das kleine Handtuch bleibt draußen (oder auf dem Kopf). Große Tattoos werden teils abgewiesen – private Onsen (kashikiri) sind die Ausweichlösung.' },
+  { titel: 'Nahverkehr', text: 'Suica, Pasmo oder ICOCA am Automaten kaufen und aufladen – gilt in allen großen Städten, auch im Konbini. Auf dem Handy geht Suica in Apple Wallet.' },
+  { titel: 'Bargeld', text: 'Viele kleine Läden und Tempel nehmen nur bar. Geldautomaten in 7-Eleven und bei der Japan Post nehmen ausländische Karten.' },
+  { titel: 'Trinkgeld', text: 'Gibt es nicht – es wirkt eher befremdlich. Freundlichkeit und ein „Gochisōsama“ genügen.' },
+  { titel: 'Müll', text: 'Kaum öffentliche Mülleimer. Eine kleine Tüte mitnehmen, Konbinis haben meist welche.' },
+  { titel: 'Schuhe', text: 'Wo Hausschuhe stehen, Schuhe aus. Auf Tatami nur in Socken, und für die Toilette gibt es eigene Pantoffeln.' }
+];
+
+/* Zum Vorzeigen: antippen öffnet den Satz groß auf dem ganzen Bildschirm. */
+var PHRASEN = [
+  { jp: 'すみません',               ro: 'Sumimasen',              de: 'Entschuldigung / Hallo?' },
+  { jp: 'ありがとうございます',       ro: 'Arigatō gozaimasu',      de: 'Vielen Dank' },
+  { jp: 'これをください',            ro: 'Kore o kudasai',          de: 'Das hier, bitte' },
+  { jp: 'お会計お願いします',         ro: 'O-kaikei onegai shimasu', de: 'Die Rechnung, bitte' },
+  { jp: 'カードで払えますか？',        ro: 'Kādo de haraemasu ka?',   de: 'Kann ich mit Karte zahlen?' },
+  { jp: '英語のメニューはありますか？', ro: 'Eigo no menyū wa arimasu ka?', de: 'Gibt es eine englische Karte?' },
+  { jp: 'トイレはどこですか？',       ro: 'Toire wa doko desu ka?',  de: 'Wo ist die Toilette?' },
+  { jp: '二人です',                 ro: 'Futari desu',             de: 'Wir sind zu zweit' },
+  { jp: 'いただきます',              ro: 'Itadakimasu',             de: 'Guten Appetit (vor dem Essen)' },
+  { jp: 'ごちそうさまでした',         ro: 'Gochisōsama deshita',     de: 'Danke fürs Essen (danach)' }
+];
+
+var TAXI_SATZ = 'この住所までお願いします。';   // „Bitte zu dieser Adresse.“
+
+/* --- Packliste ------------------------------------------------------- */
+
+var PACK_KATEGORIEN = [
+  { key: 'doku',    icon: '🛂', label: 'Dokumente & Geld' },
+  { key: 'technik', icon: '🔌', label: 'Technik' },
+  { key: 'kleidung',icon: '👕', label: 'Kleidung' },
+  { key: 'pflege',  icon: '🪥', label: 'Pflege' },
+  { key: 'apo',     icon: '💊', label: 'Reiseapotheke' },
+  { key: 'sonst',   icon: '🎒', label: 'Sonstiges' }
+];
+
+/* wer: "jeder" legt den Punkt für beide Personen getrennt an,
+   "gemeinsam" nur einmal. Die ids sind fest – nicht nachträglich ändern. */
+var PACK_VORLAGE = [
+  { id: 'pass',      kat: 'doku',     wer: 'jeder',     text: 'Reisepass' },
+  { id: 'kreditk',   kat: 'doku',     wer: 'jeder',     text: 'Kreditkarte' },
+  { id: 'vers',      kat: 'doku',     wer: 'jeder',     text: 'Nachweis Auslandskrankenversicherung' },
+  { id: 'vjw',       kat: 'doku',     wer: 'jeder',     text: 'Visit-Japan-Web-QR-Codes als Screenshot' },
+  { id: 'voucher',   kat: 'doku',     wer: 'gemeinsam', text: 'Hotelvoucher & Reiseplan ausgedruckt' },
+  { id: 'yen',       kat: 'doku',     wer: 'gemeinsam', text: 'Etwas Yen-Bargeld für den Start' },
+  { id: 'handy',     kat: 'technik',  wer: 'jeder',     text: 'Handy + Ladekabel' },
+  { id: 'powerbank', kat: 'technik',  wer: 'jeder',     text: 'Powerbank (ins Handgepäck!)' },
+  { id: 'esim',      kat: 'technik',  wer: 'jeder',     text: 'eSIM installiert und getestet' },
+  { id: 'kopfh',     kat: 'technik',  wer: 'jeder',     text: 'Kopfhörer für den Langstreckenflug' },
+  { id: 'adapter',   kat: 'technik',  wer: 'gemeinsam', text: 'Reiseadapter Typ A (Japan: 100 V, flache Stifte)' },
+  { id: 'offline',   kat: 'technik',  wer: 'gemeinsam', text: 'Offline-Karten in Google Maps geladen' },
+  { id: 'schuhe',    kat: 'kleidung', wer: 'jeder',     text: 'Bequeme Laufschuhe, leicht auszuziehen' },
+  { id: 'socken',    kat: 'kleidung', wer: 'jeder',     text: 'Socken ohne Löcher (Tempel, Ryokan!)' },
+  { id: 'regen',     kat: 'kleidung', wer: 'jeder',     text: 'Regenjacke oder Knirps' },
+  { id: 'warm',      kat: 'kleidung', wer: 'jeder',     text: 'Warme Schicht für kühle Abende' },
+  { id: 'waesche',   kat: 'kleidung', wer: 'jeder',     text: 'Unterwäsche & Socken' },
+  { id: 'shirts',    kat: 'kleidung', wer: 'jeder',     text: 'T-Shirts & Oberteile' },
+  { id: 'hosen',     kat: 'kleidung', wer: 'jeder',     text: 'Hosen' },
+  { id: 'schlaf',    kat: 'kleidung', wer: 'jeder',     text: 'Schlafsachen' },
+  { id: 'zahn',      kat: 'pflege',   wer: 'jeder',     text: 'Zahnbürste & Zahnpasta' },
+  { id: 'deo',       kat: 'pflege',   wer: 'jeder',     text: 'Deo' },
+  { id: 'tuch',      kat: 'pflege',   wer: 'jeder',     text: 'Kleines Handtuch – oft gibt es keine Papierhandtücher' },
+  { id: 'sonne',     kat: 'pflege',   wer: 'gemeinsam', text: 'Sonnencreme' },
+  { id: 'taschent',  kat: 'pflege',   wer: 'gemeinsam', text: 'Taschentücher' },
+  { id: 'medis',     kat: 'apo',      wer: 'jeder',     text: 'Eigene Medikamente (Wirkstoffe prüfen – manche sind in Japan verboten)' },
+  { id: 'schmerz',   kat: 'apo',      wer: 'gemeinsam', text: 'Schmerzmittel' },
+  { id: 'pflaster',  kat: 'apo',      wer: 'gemeinsam', text: 'Blasenpflaster' },
+  { id: 'magen',     kat: 'apo',      wer: 'gemeinsam', text: 'Mittel gegen Durchfall' },
+  { id: 'muell',     kat: 'sonst',    wer: 'gemeinsam', text: 'Kleiner Müllbeutel für unterwegs' },
+  { id: 'beutel',    kat: 'sonst',    wer: 'gemeinsam', text: 'Faltbare Tasche für Souvenirs' },
+  { id: 'flasche',   kat: 'sonst',    wer: 'jeder',     text: 'Trinkflasche' },
+  { id: 'kuli',      kat: 'sonst',    wer: 'gemeinsam', text: 'Kugelschreiber für Formulare' }
+];
+
+/* --- Wunschliste ----------------------------------------------------- */
+
+var WUNSCH_ARTEN = [
+  { key: 'essen',   icon: '🍜', label: 'Essen' },
+  { key: 'sehen',   icon: '⛩️', label: 'Sehen' },
+  { key: 'shoppen', icon: '🛍️', label: 'Shoppen' },
+  { key: 'erleben', icon: '🎌', label: 'Erleben' }
 ];

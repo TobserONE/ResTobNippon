@@ -1,6 +1,6 @@
 /* Nihon-Pass Service Worker – Cache-First für die App-Shell,
    Netz für alles Fremde (Supabase). Damit läuft die App in der U-Bahn. */
-var CACHE = 'nihon-pass-v3';
+var CACHE = 'nihon-pass-v6';
 var SHELL = [
   './',
   './index.html',

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#1b2a4a">
+<meta name="theme-color" content="#b23222">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="apple-touch-icon" href="icon-180.png">
@@ -21,12 +21,14 @@
     </button>
   </div>
   <div id="countdown" class="countdown"></div>
+  <div class="blaetter" aria-hidden="true"><i>🍁</i><i>🍂</i><i>🍁</i><i>🍂</i></div>
 </header>
 
 <main>
 
   <!-- ============ PLAN ============ -->
   <section id="tab-plan" class="tab">
+    <div id="naechstes"></div>
     <div class="tag-leiste" id="tag-leiste"></div>
     <div id="plan-liste"></div>
     <button class="fab" data-neu="plan">+</button>
@@ -49,6 +51,7 @@
   <!-- ============ CHALLENGE ============ -->
   <section id="tab-challenge" class="tab versteckt">
     <div id="rang-box" class="rang-box"></div>
+    <div id="galerie"></div>
     <div id="challenge-liste"></div>
   </section>
 
@@ -57,10 +60,22 @@
     <div id="karte-stand" class="rang-box"></div>
     <div class="karte-huelle"><div id="karte-raster" class="karte-raster"></div></div>
     <p class="hinweis">Tippe eine Präfektur an, sobald ihr sie betreten habt.</p>
-    <div class="abschnitt">
-      <h2>Einstellungen</h2>
+  </section>
+
+  <!-- ============ LISTEN ============ -->
+  <section id="tab-listen" class="tab versteckt">
+    <div id="listen-inhalt"></div>
+    <button class="fab" data-neu="liste">+</button>
+  </section>
+
+  <!-- ============ INFOS ============ -->
+  <section id="tab-info" class="tab versteckt">
+    <div id="info-inhalt"></div>
+    <details class="klapp" id="klapp-einstellungen">
+      <summary>⚙️ Einstellungen &amp; Sync</summary>
       <div id="einstellungen"></div>
-    </div>
+    </details>
+    <button class="fab" data-neu="info">+</button>
   </section>
 
 </main>
@@ -70,6 +85,8 @@
   <button class="tab-knopf" data-tab="kasse"><span>💴</span>Kasse</button>
   <button class="tab-knopf" data-tab="challenge"><span>🎯</span>Challenge</button>
   <button class="tab-knopf" data-tab="karte"><span>🗾</span>Karte</button>
+  <button class="tab-knopf" data-tab="listen"><span>📝</span>Listen</button>
+  <button class="tab-knopf" data-tab="info"><span>🏮</span>Infos</button>
 </nav>
 
 <!-- Dialog für Neu/Bearbeiten -->
@@ -84,6 +101,23 @@
       <button id="dialog-loeschen" class="knopf gefahr versteckt">Löschen</button>
       <button id="dialog-speichern" class="knopf primaer">Speichern</button>
     </div>
+  </div>
+</div>
+
+<!-- Vollbild zum Vorzeigen: Taxi-Adresse, Sätze für Kellner und Rezeption -->
+<div id="vorzeigen" class="vorzeigen versteckt">
+  <button class="vz-zu" aria-label="Schließen">✕</button>
+  <div class="vz-oben" id="vz-oben"></div>
+  <div class="vz-gross" id="vz-text"></div>
+  <div class="vz-klein" id="vz-unten"></div>
+</div>
+
+<!-- Foto groß -->
+<div id="foto-ansicht" class="foto-ansicht versteckt">
+  <img id="fa-bild" alt="">
+  <div class="fa-fuss">
+    <div id="fa-unter" class="fa-unter"></div>
+    <button id="fa-loeschen" class="mini">🗑️ Löschen</button>
   </div>
 </div>
 
